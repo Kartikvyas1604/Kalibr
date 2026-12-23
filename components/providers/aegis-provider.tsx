@@ -28,7 +28,6 @@ import {
   computeDynamicSpendCap,
   computeProtocolExecutionFee,
   evaluateGuardedTrade,
-  QUOTE_SCALE,
   type OperationalTier,
   type VaultMode,
 } from "@/lib/kalibr-math";

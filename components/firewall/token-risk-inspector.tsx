@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { AlertCircle, RefreshCw, Search, ShieldAlert, ShieldCheck } from "lucide-react";
 import { FormattedNumber } from "@/components/ui/formatted-number";
+import { TOKEN_RISK_CATALOG } from "@/lib/aegis-data";
 import type { TokenRiskProfile } from "@/lib/aegis-types";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,9 @@ export function TokenRiskInspector() {
   const [query, setQuery] = useState("BONK");
   const [simulateOutage, setSimulateOutage] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [profile, setProfile] = useState<TokenRiskProfile | null>(null);
+  const [profile, setProfile] = useState<TokenRiskProfile | null>(
+    () => TOKEN_RISK_CATALOG.find((t) => t.symbol === "BONK") ?? null
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fetchRisk = useCallback(async (mintOrSymbol: string, outage: boolean) => {
@@ -38,10 +41,6 @@ export function TokenRiskInspector() {
       setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    void fetchRisk("BONK", false);
-  }, [fetchRisk]);
 
   return (
     <section className="rounded-2xl border border-white/10 bg-surface p-5">

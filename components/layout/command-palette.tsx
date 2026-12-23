@@ -151,25 +151,21 @@ export function CommandPalette() {
   }, [items, query]);
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query, commandPaletteOpen]);
-
-  useEffect(() => {
     if (!commandPaletteOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      const len = filtered.length;
+      const safeIdx = len === 0 ? 0 : Math.min(selectedIndex, len - 1);
       if (e.key === "Escape") {
         setCommandPaletteOpen(false);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        setSelectedIndex((prev) => (filtered.length === 0 ? 0 : (prev + 1) % filtered.length));
+        setSelectedIndex(len === 0 ? 0 : (safeIdx + 1) % len);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        setSelectedIndex((prev) =>
-          filtered.length === 0 ? 0 : (prev - 1 + filtered.length) % filtered.length
-        );
-      } else if (e.key === "Enter" && filtered[selectedIndex]) {
+        setSelectedIndex(len === 0 ? 0 : (safeIdx - 1 + len) % len);
+      } else if (e.key === "Enter" && filtered[safeIdx]) {
         e.preventDefault();
-        filtered[selectedIndex].action();
+        filtered[safeIdx].action();
         setCommandPaletteOpen(false);
       }
     };
@@ -225,7 +221,10 @@ export function CommandPalette() {
                 type="text"
                 autoFocus
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(0);
+                }}
                 placeholder="Jump to /vault, /marketplace, /firewall, or trigger a test..."
                 className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
               />
