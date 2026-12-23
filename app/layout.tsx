@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { CommandPalette } from "@/components/layout/command-palette";
 import { TerminalFooter } from "@/components/layout/terminal-footer";
 import { TerminalHeader } from "@/components/layout/terminal-header";
 import { AegisProvider } from "@/components/providers/aegis-provider";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-canvas bg-terminal-grid text-ink selection:bg-passkey/30 selection:text-ink">
         <AegisProvider>
           <TerminalHeader />
+          <CommandPalette />
           <main className="flex-1">{children}</main>
           <TerminalFooter />
         </AegisProvider>
