@@ -1,40 +1,47 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { CommandPalette } from "@/components/layout/command-palette";
 import { TerminalFooter } from "@/components/layout/terminal-footer";
 import { TerminalHeader } from "@/components/layout/terminal-header";
 import { AegisProvider } from "@/components/providers/aegis-provider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Aegis Terminal | Non-Custodial AI Trading & KALIBR-1 Flash-Guard Vaults",
+  title: "Kalibr | Non-Custodial Autonomous Trading & KALIBR-1 Smart Vaults",
   description:
-    "Autonomous bots trade inside your WebAuthn secp256r1 Passkey Flash-Guard Smart Vault, bounded on-chain by KALIBR-1 quantitative risk math and 3-tier oracle failover.",
+    "Autonomous bots trade inside your WebAuthn secp256r1 Passkey Flash-Guard Smart Vault, calibrated on-chain by KALIBR-1 quantitative risk math.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} h-full dark antialiased`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} h-full dark antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-canvas bg-terminal-grid text-ink selection:bg-passkey/30 selection:text-ink">
+      <body className="min-h-full flex flex-col bg-canvas bg-kalibr-grid text-ink selection:bg-white selection:text-black">
         <AegisProvider>
           <TerminalHeader />
           <CommandPalette />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 min-w-0">{children}</main>
           <TerminalFooter />
         </AegisProvider>
       </body>

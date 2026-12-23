@@ -1,39 +1,38 @@
-# Brand — Aegis Terminal (`KALIBR-1`)
+# Brand — Kalibr (`KALIBR-1`)
 
 _Status: active_
-_Direction: Institutional Workstation Dense × Obsidian Restraint_
+_Direction: Stark Minimal Pure Black & White × Swiss Precision Workstation_
 
-## 1. Visual Identity & Surfaces
+## 1. Visual Identity & Pure Monochrome Surfaces
 
-Aegis Terminal is a non-custodial AI trading firewall and Passkey-guarded Smart Vault terminal. Its aesthetic communicates cryptographic certainty, quantitative precision, and zero-hype institutional reliability.
+Kalibr is a non-custodial autonomous trading and Flash-Guard Smart Vault terminal. Its pure black-and-white visual language eliminates decorative noise so capital constraints, cryptographic proofs, and quantitative thresholds read with unmistakable clarity.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bg-canvas` | `#07090D` | Primary obsidian terminal canvas (never pure `#000000`) |
-| `--bg-surface` | `#0F141D` | Elevated card & panel surfaces |
-| `--bg-elevated` | `#151C28` | Interactive hover surfaces, drawers, nested inspection trays |
-| `--border-hairline` | `rgba(148, 163, 184, 0.14)` | Crisp 1px structural containment |
-| `--text-primary` | `#F8FAFC` | Primary headings, active labels, key numeric readouts |
-| `--text-secondary` | `#94A3B8` | Supporting labels, table headers, secondary metadata |
-| `--text-muted` | `#64748B` | Captions, timestamps, inactive breadcrumbs |
+| `--bg-canvas` | `#000000` | Pure black primary canvas (requested explicitly by user) |
+| `--bg-surface` | `#0A0A0A` | Elevated primary cards & terminal panels |
+| `--bg-elevated` | `#141414` | Interactive hover states, drawers, nested inspection trays |
+| `--bg-inset` | `#050505` | Recessed numeric inputs, code blocks, metric bays |
+| `--border-hairline` | `rgba(255, 255, 255, 0.12)` | Crisp 1px structural containment |
+| `--border-strong` | `rgba(255, 255, 255, 0.28)` | Active selection & focus boundaries |
+| `--text-primary` | `#FFFFFF` | Primary headings, active labels, key numeric readouts, primary CTA fill |
+| `--text-secondary` | `#A3A3A3` | Supporting labels, table headers, secondary descriptions |
+| `--text-muted` | `#737373` | Captions, timestamps, inactive metadata |
 
-## 2. Semantic Signal Palette (Strict Functional Use Only)
+## 2. Monochrome Signal Discipline
 
-| Signal | Hex | Meaning |
-|---|---|---|
-| Armed / Fast Lane | `#10B981` | Vault armed, 0ms Pyth Fast Lane execution, invariant passed |
-| Tier-2 Fallback / Caution | `#F59E0B` | Tier-2 on-chain Pyth fallback (50% cap), elevated volatility throttle |
-| Blocked / Kill-Switch | `#EF4444` | Atomic revert, `REDUCE_ONLY` drawdown breach, honeypot/mint flag |
-| Hardware Passkey | `#8B5CF6` | WebAuthn `secp256r1` FaceID/TouchID binding & biometric override |
+- **Primary Action:** Solid `#FFFFFF` fill with `#000000` text (`hover:bg-[#E5E5E5]`).
+- **Active / Armed Indicator:** High-contrast white badge/border (`#FFFFFF`) with crisp geometric check or pulse dot.
+- **Warning / Caution:** Subtle neutral dashed border + `#D4D4D4` contrast callout.
+- **Blocked / Kill-Switch:** Inverted stark high-contrast alert badge or restrained micro-dot (`4px–6px`) so the page remains unmistakably pure black & white.
 
-## 3. Typography & Numeric Discipline
+## 3. Editorial & Technical Typography
 
-- **UI / Display Sans:** `Geist` (`--font-geist-sans`) — tight tracking (`-0.025em`) on headings, 3 weights max (`400`, `500`, `600`).
-- **Telemetry / Crypto Mono:** `JetBrains Mono` / `Geist Mono` (`--font-geist-mono`) — mandatory `tabular-nums` on every price, balance, percentage, drawdown bps, byte offset, and address.
-- **Number Spec:** Strictly follows zero-subscript (`0.0₄58`), no scientific notation, `--` for null/NaN, and raw precision clipboard copy.
+- **Editorial Display Accent:** `Instrument Serif` (`--font-display`) — reserved for signature hero contrast words so headlines feel authored, never generic SaaS.
+- **UI Sans:** `Plus Jakarta Sans` (`--font-sans`) — clean geometric proportions, tight tracking (`-0.025em`) on headings.
+- **Quantitative Mono:** `IBM Plex Mono` (`--font-mono`) — mandatory `tabular-nums` on every price, balance, percentage, drawdown bps, byte offset, and address.
 
-## 4. Voice & Trust Principles
+## 4. Product Mark & Visual Assets
 
-- **Show, don't promise:** Lead with interactive `KALIBR-1` math and atomic instruction proof before asking for wallet signatures.
-- **Honest states:** Never fake confirmations, balances, or upstream feeds; surface exact error reasons and actionable recovery.
-- **Attribution:** Display `Data powered by CoinGecko API` and `Pyth Network On-Chain Feeds` wherever external market telemetry renders.
+- **Kalibr Mark:** Precision geometric caliper-fulcrum SVG emblem (`KalibrLogo`) in crisp `#FFFFFF` / `#000000`.
+- **Hardware & Architectural Visuals (`public/images/`):** Monochrome Swiss industrial renders of the Kalibr Vault monolith, Passkey biometric iris, and `KALIBR-1` calibration wave surface.

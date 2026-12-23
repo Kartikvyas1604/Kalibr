@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * Page & Component Motion Choreography
+ * Kalibr Motion Choreography
  * Storyboard (mount -> settled):
- *     0ms : Header & primary KPI row ready
- *    40ms : Stage 1 hero / summary cards settle (spring smooth)
- *   120ms : Stage 2 interactive controls & charts appear
- *   180ms : Stage 3 ledger / grid items stagger (40ms step)
+ *     0ms : Header, brand mark & primary numeric row immediately legible
+ *    30ms : Hero hardware frame & calibration surface settle (spring smooth)
+ *    90ms : Interactive sliders & pipeline trace reveal
+ *   140ms : Grid & ledger rows stagger cleanly (25ms step)
  */
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -14,18 +14,17 @@ import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export const TIMING = {
-  staggerTight: 0.04,
-  staggerNormal: 0.06,
-  stageGapMs: 80,
-  crossFade: 0.12,
-  backdropFade: 0.22,
+  staggerTight: 0.025,
+  staggerNormal: 0.045,
+  crossFade: 0.14,
+  backdropFade: 0.2,
 } as const;
 
 export const SPRINGS = {
-  smooth: { type: "spring" as const, stiffness: 300, damping: 30 },
-  snappy: { type: "spring" as const, stiffness: 400, damping: 30 },
-  height: { type: "spring" as const, visualDuration: 0.32, bounce: 0.1 },
-  popup: { type: "spring" as const, visualDuration: 0.3, bounce: 0.14 },
+  smooth: { type: "spring" as const, stiffness: 320, damping: 32 },
+  snappy: { type: "spring" as const, stiffness: 420, damping: 32 },
+  height: { type: "spring" as const, visualDuration: 0.3, bounce: 0.08 },
+  popup: { type: "spring" as const, visualDuration: 0.28, bounce: 0.1 },
 } as const;
 
 export function StaggerItem({
@@ -44,11 +43,11 @@ export function StaggerItem({
 
   return (
     <motion.div
-      initial={{ opacity: 0.92, y: 6 }}
+      initial={{ opacity: 0.94, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
         ...SPRINGS.snappy,
-        delay: Math.min(index, 6) * 0.025,
+        delay: Math.min(index, 6) * TIMING.staggerTight,
       }}
       className={className}
     >
