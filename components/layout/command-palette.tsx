@@ -46,13 +46,13 @@ export function CommandPalette() {
         id: "route-overview",
         group: "Routes",
         title: "Overview & KALIBR-1 Sandbox",
-        subtitle: "Interactive Dual-Lane atomic proof & risk engine simulator",
+        subtitle: "Interactive Dual-Lane atomic proof & risk calibration simulator",
         action: () => router.push("/"),
       },
       {
         id: "route-vault",
         group: "Routes",
-        title: "Smart Vault & Passkey Onboarding",
+        title: "Kalibr Smart Vault & Passkey Onboarding",
         subtitle: "Bind secp256r1 Passkey, tune KALIBR-1 caps, manage delegates",
         action: () => router.push("/vault"),
       },
@@ -192,32 +192,32 @@ export function CommandPalette() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Aegis Command Palette"
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 sm:pt-28"
+          aria-label="Kalibr Command Palette"
+          className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:px-4 sm:pt-28"
         >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={() => setCommandPaletteOpen(false)}
-            className="fixed inset-0 bg-canvas/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -4 }}
-            transition={{ type: "spring", visualDuration: 0.25, bounce: 0.12 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl"
+            transition={{ type: "spring", visualDuration: 0.24, bounce: 0.1 }}
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/20 bg-[#0A0A0A] shadow-2xl"
           >
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-              <Search className="h-4 w-4 text-ink-muted shrink-0" aria-hidden="true" />
-              <label htmlFor="aegis-cmd-search" className="sr-only">
+            <div className="flex items-center gap-3 border-b border-white/12 px-4 py-3">
+              <Search className="h-4 w-4 text-[#737373] shrink-0" aria-hidden="true" />
+              <label htmlFor="kalibr-cmd-search" className="sr-only">
                 Search routes, strategies, tokens, or simulation scenarios
               </label>
               <input
-                id="aegis-cmd-search"
+                id="kalibr-cmd-search"
                 type="text"
                 autoFocus
                 value={query}
@@ -226,12 +226,12 @@ export function CommandPalette() {
                   setSelectedIndex(0);
                 }}
                 placeholder="Jump to /vault, /marketplace, /firewall, or trigger a test..."
-                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+                className="w-full bg-transparent text-sm text-white placeholder:text-[#737373] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(false)}
-                className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted hover:text-ink"
+                className="rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-[#737373] hover:text-white"
               >
                 ESC
               </button>
@@ -239,11 +239,10 @@ export function CommandPalette() {
 
             <div className="max-h-96 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="px-4 py-10 text-center text-sm text-ink-secondary">
-                  No matching terminal commands. Try searching{" "}
-                  <span className="font-mono text-ink">Passkey</span>,{" "}
-                  <span className="font-mono text-ink">SOL</span>, or{" "}
-                  <span className="font-mono text-ink">Tier 2</span>.
+                <div className="px-4 py-10 text-center text-sm text-[#A3A3A3]">
+                  No matching commands. Try <span className="font-mono text-white">Passkey</span>,{" "}
+                  <span className="font-mono text-white">SOL</span>, or{" "}
+                  <span className="font-mono text-white">Tier 2</span>.
                 </div>
               ) : (
                 filtered.map((item, idx) => {
@@ -260,15 +259,15 @@ export function CommandPalette() {
                       }}
                       className={cn(
                         "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-100",
-                        active ? "bg-elevated" : "hover:bg-white/5"
+                        active ? "bg-[#141414]" : "hover:bg-white/5"
                       )}
                     >
                       <span
                         className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10",
-                          item.group === "Judge Scenarios"
-                            ? "bg-passkey/15 text-passkey"
-                            : "bg-canvas text-ink-secondary"
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
+                          active
+                            ? "border-white bg-white text-black"
+                            : "border-white/12 bg-black text-[#A3A3A3]"
                         )}
                       >
                         {item.badge === "PASSKEY" ? (
@@ -283,23 +282,23 @@ export function CommandPalette() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
-                          <span className="truncate text-sm font-medium text-ink">
+                          <span className="truncate text-sm font-medium text-white">
                             {item.title}
                           </span>
                           {item.badge ? (
-                            <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
+                            <span className="rounded border border-white/15 bg-black px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                               {item.badge}
                             </span>
                           ) : null}
                         </span>
-                        <span className="block truncate text-xs text-ink-secondary">
+                        <span className="block truncate text-xs text-[#737373]">
                           {item.subtitle}
                         </span>
                       </span>
                       <ArrowRight
                         className={cn(
                           "h-3.5 w-3.5 shrink-0 transition-opacity duration-100",
-                          active ? "opacity-100 text-armed" : "opacity-0"
+                          active ? "opacity-100 text-white" : "opacity-0"
                         )}
                         aria-hidden="true"
                       />
