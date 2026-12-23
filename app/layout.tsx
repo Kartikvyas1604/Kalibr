@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { TerminalFooter } from "@/components/layout/terminal-footer";
+import { TerminalHeader } from "@/components/layout/terminal-header";
 import { AegisProvider } from "@/components/providers/aegis-provider";
 import "./globals.css";
 
@@ -27,8 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${jetbrainsMono.variable} h-full dark antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-canvas text-ink selection:bg-passkey/30 selection:text-ink">
-        <AegisProvider>{children}</AegisProvider>
+      <body className="min-h-full flex flex-col bg-canvas bg-terminal-grid text-ink selection:bg-passkey/30 selection:text-ink">
+        <AegisProvider>
+          <TerminalHeader />
+          <main className="flex-1">{children}</main>
+          <TerminalFooter />
+        </AegisProvider>
       </body>
     </html>
   );
