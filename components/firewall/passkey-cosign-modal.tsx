@@ -175,8 +175,17 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
           <div className="flex justify-between">
             <span className="text-ink-muted">Dynamic S_max(t) vs Request</span>
             <span className="font-mono tnum text-ink-secondary">
-              ${pendingCoSign.sMaxUsd.toLocaleString()} vs $
-              {pendingCoSign.amountInUsd.toLocaleString()}
+              <FormattedNumber
+                value={pendingCoSign.sMaxUsd}
+                type="fiat_value"
+                context="detailed"
+              />{" "}
+              vs{" "}
+              <FormattedNumber
+                value={pendingCoSign.amountInUsd}
+                type="fiat_value"
+                context="detailed"
+              />
             </span>
           </div>
           <div className="flex justify-between border-t border-white/10 pt-2">

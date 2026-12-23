@@ -44,11 +44,11 @@ export function StaggerItem({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0.92, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
         ...SPRINGS.snappy,
-        delay: Math.min(index, 10) * TIMING.staggerTight,
+        delay: Math.min(index, 6) * 0.025,
       }}
       className={className}
     >

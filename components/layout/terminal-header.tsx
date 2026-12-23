@@ -90,11 +90,11 @@ export function TerminalHeader() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-armed/30 bg-armed/10 text-armed transition-colors duration-150 group-hover:bg-armed/20">
               <Shield className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="flex flex-col leading-none">
+            <span className="flex flex-col leading-none whitespace-nowrap">
               <span className="text-sm font-semibold tracking-tight text-ink">
                 AEGIS
               </span>
-              <span className="font-mono text-[10px] tracking-widest text-ink-muted">
+              <span className="font-mono text-[10px] tracking-widest text-ink-muted whitespace-nowrap">
                 KALIBR-1
               </span>
             </span>
@@ -102,17 +102,17 @@ export function TerminalHeader() {
 
           <span
             title="Active Solana Devnet verification environment"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-warning"
+            className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-warning/30 bg-warning/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-warning"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
             DEVNET
           </span>
         </div>
 
-        {/* Center: Primary Route Tabs (Desktop) */}
+        {/* Center: Primary Route Tabs (Desktop lg+) */}
         <nav
           aria-label="Primary Terminal Navigation"
-          className="hidden md:flex items-center gap-1 rounded-xl border border-white/10 bg-surface/80 p-1"
+          className="hidden lg:flex items-center gap-1 rounded-xl border border-white/10 bg-surface/80 p-1"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -151,12 +151,12 @@ export function TerminalHeader() {
         </nav>
 
         {/* Right: Cmd+K, 3-Tier Posture, Wallet */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
             aria-label="Open command palette (Command+K)"
-            className="hidden lg:inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-surface px-3 text-xs text-ink-secondary transition-colors duration-100 hover:border-white/20 hover:text-ink"
+            className="hidden xl:inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-white/10 bg-surface px-3 text-xs text-ink-secondary transition-colors duration-100 hover:border-white/20 hover:text-ink"
           >
             <Search className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
             <span>Search</span>
@@ -166,7 +166,7 @@ export function TerminalHeader() {
           </button>
 
           {/* 3-Tier Failover Posture Switcher */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -175,7 +175,7 @@ export function TerminalHeader() {
               }}
               aria-expanded={tierMenuOpen}
               aria-label="Switch 3-tier oracle operational posture"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-surface px-2.5 sm:px-3 text-xs font-medium text-ink transition-colors duration-100 hover:border-white/20"
+              className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-white/10 bg-surface px-2.5 sm:px-3 text-xs font-medium text-ink transition-colors duration-100 hover:border-white/20"
             >
               <span className={cn("h-2 w-2 rounded-full", tierInfo.dotClass)} aria-hidden="true" />
               <span className="hidden sm:inline font-mono">{tierInfo.short}</span>
@@ -229,7 +229,7 @@ export function TerminalHeader() {
           </div>
 
           {/* 3-State Solana Wallet & Passkey Button */}
-          <div className="relative">
+          <div className="relative shrink-0">
             {!vault.walletConnected ? (
               <button
                 type="button"
@@ -238,9 +238,9 @@ export function TerminalHeader() {
                   setWalletMenuOpen((prev) => !prev);
                   setTierMenuOpen(false);
                 }}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-armed px-3.5 text-xs font-semibold text-canvas transition-transform duration-100 hover:brightness-110 active:translate-y-px disabled:opacity-60"
+                className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg bg-armed px-3 sm:px-3.5 text-xs font-semibold text-canvas transition-transform duration-100 hover:brightness-110 active:translate-y-px disabled:opacity-60"
               >
-                <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
+                <Wallet className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{walletConnecting ? "Connecting..." : "Connect Wallet"}</span>
               </button>
             ) : (
@@ -250,7 +250,7 @@ export function TerminalHeader() {
                   setWalletMenuOpen((prev) => !prev);
                   setTierMenuOpen(false);
                 }}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/15 bg-elevated px-3 text-xs font-medium text-ink transition-colors duration-100 hover:border-white/25"
+                className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-lg border border-white/15 bg-elevated px-3 text-xs font-medium text-ink transition-colors duration-100 hover:border-white/25"
               >
                 <span className="h-2 w-2 rounded-full bg-armed" aria-hidden="true" />
                 <span className="font-mono tnum">
@@ -347,10 +347,10 @@ export function TerminalHeader() {
         </div>
       </div>
 
-      {/* Mobile Navigation Strip */}
+      {/* Mobile & Tablet Navigation Strip */}
       <nav
         aria-label="Mobile Terminal Navigation"
-        className="flex md:hidden items-center justify-around border-t border-white/10 bg-surface/90 px-2 py-1.5"
+        className="flex lg:hidden items-center justify-around border-t border-white/10 bg-surface/90 px-2 py-1.5"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

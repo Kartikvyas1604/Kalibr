@@ -21,10 +21,10 @@ const PRESETS: Record<
   PresetId,
   { label: string; symbol: string; amountUsd: number; tokenIdx: number }
 > = {
-  SOL_SAFE: { label: "SOL Safe ($2.4K)", symbol: "SOL", amountUsd: 2_400, tokenIdx: 0 },
+  SOL_SAFE: { label: "SOL Safe ($1.45K)", symbol: "SOL", amountUsd: 1_450, tokenIdx: 0 },
   SOL_OVERCAP: { label: "SOL Over-Cap ($6.2K)", symbol: "SOL", amountUsd: 6_200, tokenIdx: 0 },
-  JUP_DEEP: { label: "JUP Deep Risk ($1.4K)", symbol: "JUP", amountUsd: 1_400, tokenIdx: 3 },
-  RISKY_POOL: { label: "Mintable Pool ($950)", symbol: "DEV-RISK", amountUsd: 950, tokenIdx: 5 },
+  JUP_DEEP: { label: "JUP Deep ($1.4K)", symbol: "JUP", amountUsd: 1_400, tokenIdx: 3 },
+  RISKY_POOL: { label: "Mintable ($950)", symbol: "DEV-RISK", amountUsd: 950, tokenIdx: 5 },
 };
 
 export function KalibrSandbox() {
@@ -103,13 +103,13 @@ export function KalibrSandbox() {
               type="button"
               onClick={() => setPreset(key)}
               className={cn(
-                "rounded-lg border px-2.5 py-2 text-left text-xs font-medium transition-colors duration-100",
+                "rounded-lg border px-2.5 py-2 text-left text-xs font-medium leading-tight transition-colors duration-100",
                 active
                   ? "border-armed/45 bg-armed/10 text-ink"
                   : "border-white/10 bg-canvas/50 text-ink-secondary hover:border-white/20 hover:text-ink"
               )}
             >
-              <span className="block truncate">{item.label}</span>
+              <span className="block">{item.label}</span>
             </button>
           );
         })}
