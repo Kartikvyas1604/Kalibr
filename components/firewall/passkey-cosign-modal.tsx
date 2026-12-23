@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
@@ -41,7 +42,7 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
     let cancelled = false;
     const buildIntent = async () => {
       const buf = await encodeCanonicalIntent128({
-        vaultPubkey: vault.vaultPda ?? "Aeg1sVaultPda9kM4pL7vX2nZ8tY5hC1jD6fG3sA9eU",
+        vaultPubkey: vault.vaultPda ?? "Ka1ibrVaultPda9kM4pL7vX2nZ8tY5hC1jD6fG3sA9e",
         targetMint: pendingCoSign.targetMint,
         quoteMint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
         amountInBaseUnits: BigInt(Math.round(pendingCoSign.amountInUsd * 1_000_000)),
@@ -99,26 +100,32 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
       initial={{ opacity: 0, scale: 0.96, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97, y: 6 }}
-      transition={{ type: "spring", visualDuration: 0.28, bounce: 0.12 }}
-      className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-passkey/40 bg-surface shadow-2xl"
+      transition={{ type: "spring", visualDuration: 0.28, bounce: 0.1 }}
+      className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/30 bg-[#0A0A0A] shadow-2xl"
     >
-      <div className="flex items-center justify-between border-b border-white/10 bg-passkey/10 px-5 py-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-passkey/20 text-passkey">
-            <Fingerprint className="h-5 w-5" aria-hidden="true" />
-          </span>
+      <div className="flex items-center justify-between border-b border-white/12 bg-[#141414] px-5 py-4">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-black">
+            <Image
+              src="/images/kalibr-passkey-iris.jpg"
+              alt="Hardware biometric enclave seal"
+              width={80}
+              height={80}
+              className="h-full w-full object-cover"
+            />
+          </div>
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-passkey">
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A3A3A3]">
               Hardware Biometric Escalation · secp256r1
             </div>
-            <h2 className="text-base font-semibold text-ink">
+            <h2 className="text-base font-semibold text-white">
               Authorize Over-Limit Trade
             </h2>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-canvas/70 px-2.5 py-1 font-mono tnum text-xs text-warning">
+          <span className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-black px-2.5 py-1 font-mono tnum text-xs text-white">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             {secondsLeft}s
           </span>
@@ -126,7 +133,7 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
             type="button"
             onClick={rejectPendingCoSign}
             aria-label="Close co-sign modal"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-secondary hover:bg-white/10 hover:text-ink"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[#A3A3A3] hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -134,47 +141,47 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
       </div>
 
       <div className="space-y-4 p-5 text-xs">
-        <div className="flex items-start gap-2.5 rounded-xl border border-blocked/30 bg-blocked/10 p-3.5">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-blocked" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-white/35 bg-black p-3.5">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
           <div>
-            <div className="font-mono font-semibold text-blocked">
+            <div className="font-mono font-semibold text-white">
               {pendingCoSign.errorCode}
             </div>
-            <p className="mt-0.5 text-ink-secondary leading-relaxed">
+            <p className="mt-0.5 text-[#A3A3A3] leading-relaxed">
               {pendingCoSign.reason}
             </p>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-inset p-4 space-y-2.5">
+        <div className="rounded-xl border border-white/12 bg-[#050505] p-4 space-y-2.5">
           <div className="flex justify-between">
-            <span className="text-ink-muted">Delegate Strategy</span>
-            <span className="font-medium text-ink">{pendingCoSign.strategyName}</span>
+            <span className="text-[#737373]">Delegate Strategy</span>
+            <span className="font-medium text-white">{pendingCoSign.strategyName}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-ink-muted">Send From Vault</span>
+            <span className="text-[#737373]">Send From Vault</span>
             <FormattedNumber
               value={pendingCoSign.amountInUsd}
               type="fiat_value"
               context="detailed"
               suffix={pendingCoSign.quoteSymbol}
-              className="font-semibold text-ink"
+              className="font-semibold text-white"
             />
           </div>
           <div className="flex justify-between">
-            <span className="text-ink-muted">Min Output (Vault ATA)</span>
+            <span className="text-[#737373]">Min Output (Vault ATA)</span>
             <FormattedNumber
               value={pendingCoSign.minOutAmount}
               type="token_amount"
               context="detailed"
               tokenPriceUsd={pendingCoSign.tokenPriceUsd}
               suffix={pendingCoSign.targetSymbol}
-              className="font-semibold text-armed"
+              className="font-semibold text-white"
             />
           </div>
           <div className="flex justify-between">
-            <span className="text-ink-muted">Dynamic S_max(t) vs Request</span>
-            <span className="font-mono tnum text-ink-secondary">
+            <span className="text-[#737373]">Dynamic S_max(t) vs Request</span>
+            <span className="font-mono tnum text-[#A3A3A3]">
               <FormattedNumber
                 value={pendingCoSign.sMaxUsd}
                 type="fiat_value"
@@ -189,55 +196,55 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
             </span>
           </div>
           <div className="flex justify-between border-t border-white/10 pt-2">
-            <span className="text-ink-muted">Anti-Replay Nonce</span>
-            <span className="font-mono text-passkey">#{pendingCoSign.nonce}</span>
+            <span className="text-[#737373]">Anti-Replay Nonce</span>
+            <span className="font-mono text-white">#{pendingCoSign.nonce}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
-          <div className="rounded-lg border border-white/10 bg-inset px-2.5 py-2">
-            <div className="text-ink-muted">Mint Auth</div>
-            <div className={pendingCoSign.riskFlags.mintable ? "text-blocked" : "text-armed"}>
+          <div className="rounded-lg border border-white/10 bg-[#050505] px-2.5 py-2">
+            <div className="text-[#737373]">Mint Auth</div>
+            <div className="text-white">
               {pendingCoSign.riskFlags.mintable ? "ACTIVE" : "REVOKED"}
             </div>
           </div>
-          <div className="rounded-lg border border-white/10 bg-inset px-2.5 py-2">
-            <div className="text-ink-muted">Pool Liq</div>
+          <div className="rounded-lg border border-white/10 bg-[#050505] px-2.5 py-2">
+            <div className="text-[#737373]">Pool Liq</div>
             <FormattedNumber
               value={pendingCoSign.riskFlags.poolLiquidityUsd}
               type="fiat_value"
               context="compact"
-              className="text-ink"
+              className="text-white"
             />
           </div>
-          <div className="rounded-lg border border-white/10 bg-inset px-2.5 py-2">
-            <div className="text-ink-muted">Top 10 Hold</div>
-            <div className="text-ink">
+          <div className="rounded-lg border border-white/10 bg-[#050505] px-2.5 py-2">
+            <div className="text-[#737373]">Top 10 Hold</div>
+            <div className="text-white">
               {(pendingCoSign.riskFlags.top10Bps / 100).toFixed(1)}%
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-canvas/80 px-3.5 py-2.5 font-mono">
-          <div className="flex items-center justify-between text-[10px] uppercase text-ink-muted">
+        <div className="rounded-xl border border-white/12 bg-black px-3.5 py-2.5 font-mono">
+          <div className="flex items-center justify-between text-[10px] uppercase text-[#737373]">
             <span>WebAuthn Challenge = SHA256(128B Intent)</span>
-            <span>Vault {truncateAddress(vault.vaultPda ?? "AegisPDA", 4)}</span>
+            <span>Vault {truncateAddress(vault.vaultPda ?? "KalibrPDA", 4)}</span>
           </div>
-          <div className="mt-1 truncate text-[11px] text-passkey">
+          <div className="mt-1 truncate text-[11px] text-white">
             {intentHashHex || "Computing 128-byte SHA-256 digest..."}
           </div>
         </div>
 
         {signError ? (
-          <div className="rounded-xl border border-warning/35 bg-warning/10 p-3 text-[11px] text-ink-secondary">
-            <div className="flex items-start gap-2 text-warning">
+          <div className="rounded-xl border border-dashed border-white/35 bg-black p-3 text-[11px] text-[#A3A3A3]">
+            <div className="flex items-start gap-2 text-white">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{signError}</span>
             </div>
             <button
               type="button"
               onClick={() => completeCoSignApproval(null, true)}
-              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-ink underline underline-offset-2 hover:text-passkey"
+              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-white underline underline-offset-2 hover:text-[#D4D4D4]"
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Verify 128B Intent in Devnet Sandbox</span>
@@ -249,7 +256,7 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
           <button
             type="button"
             onClick={rejectPendingCoSign}
-            className="h-11 rounded-xl border border-white/15 bg-elevated px-4 text-xs font-medium text-ink hover:bg-white/10"
+            className="h-11 rounded-xl border border-white/20 bg-[#141414] px-4 text-xs font-medium text-white hover:bg-white/10"
           >
             Reject Trade
           </button>
@@ -257,7 +264,7 @@ function CoSignModalBody({ pendingCoSign }: { pendingCoSign: PendingCoSignItem }
             type="button"
             disabled={signing || secondsLeft === 0}
             onClick={() => void handleBiometricSign()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-passkey px-5 text-xs font-semibold text-ink transition-transform duration-100 hover:brightness-110 active:translate-y-px disabled:opacity-50"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-xs font-semibold text-black transition-all duration-100 hover:bg-[#E5E5E5] active:scale-[0.98] disabled:opacity-45"
           >
             <Fingerprint className="h-4 w-4" aria-hidden="true" />
             <span>
@@ -301,7 +308,7 @@ export function PasskeyCoSignModal() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={rejectPendingCoSign}
-            className="fixed inset-0 bg-canvas/85 backdrop-blur-md"
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
           />
 
           <CoSignModalBody key={pendingCoSign.id} pendingCoSign={pendingCoSign} />

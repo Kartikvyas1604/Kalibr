@@ -43,14 +43,14 @@ export function TokenRiskInspector() {
   }, []);
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-surface p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+    <section className="rounded-2xl border border-white/12 bg-[#0A0A0A] p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-3.5">
         <div>
-          <h2 className="text-sm font-semibold text-ink">
+          <h2 className="text-sm font-semibold text-white">
             98-Byte RiskAttestation Token Inspector
           </h2>
-          <p className="text-xs text-ink-secondary">
-            Live lookup via <code className="font-mono text-[11px]">/api/token-risk/[mint]</code>{" "}
+          <p className="text-xs text-[#A3A3A3]">
+            Live lookup via <code className="font-mono text-[11px] text-white">/api/token-risk/[mint]</code>{" "}
             · Data powered by CoinGecko API
           </p>
         </div>
@@ -65,8 +65,8 @@ export function TokenRiskInspector() {
           className={cn(
             "rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors duration-100",
             simulateOutage
-              ? "border-blocked/40 bg-blocked/15 text-blocked"
-              : "border-white/15 bg-inset text-ink-secondary hover:text-ink"
+              ? "border-white bg-white text-black font-semibold"
+              : "border-white/15 bg-black text-[#A3A3A3] hover:text-white"
           )}
         >
           {simulateOutage ? "503 Outage Active (Reset)" : "Simulate 503 Fail-Closed"}
@@ -87,8 +87,8 @@ export function TokenRiskInspector() {
               className={cn(
                 "rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors duration-100",
                 query.toUpperCase() === sym
-                  ? "border-armed/40 bg-armed/10 text-ink"
-                  : "border-white/10 bg-inset text-ink-secondary hover:text-ink"
+                  ? "border-white bg-white text-black font-semibold"
+                  : "border-white/12 bg-black text-[#A3A3A3] hover:text-white"
               )}
             >
               {sym}
@@ -101,14 +101,14 @@ export function TokenRiskInspector() {
             e.preventDefault();
             void fetchRisk(query, simulateOutage);
           }}
-          className="flex items-center gap-2"
+          className="flex w-full sm:w-auto items-center gap-2"
         >
           <label htmlFor="risk-mint-input" className="sr-only">
             Token symbol or mint address
           </label>
-          <div className="relative">
+          <div className="relative flex-1 sm:flex-initial">
             <Search
-              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-ink-muted"
+              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#737373]"
               aria-hidden="true"
             />
             <input
@@ -117,13 +117,13 @@ export function TokenRiskInspector() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="SOL, BONK, or mint..."
-              className="h-8 rounded-lg border border-white/15 bg-inset pl-8 pr-3 font-mono text-xs text-ink placeholder:text-ink-muted"
+              className="h-9 w-full rounded-lg border border-white/15 bg-black pl-8 pr-3 font-mono text-xs text-white placeholder:text-[#737373]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="h-8 rounded-lg bg-elevated px-3 text-xs font-medium text-ink hover:bg-white/10 disabled:opacity-50"
+            className="h-9 shrink-0 rounded-lg border border-white/20 bg-[#141414] px-3 text-xs font-medium text-white hover:bg-white hover:text-black disabled:opacity-50"
           >
             Inspect
           </button>
@@ -132,23 +132,23 @@ export function TokenRiskInspector() {
 
       {/* Loading Skeleton */}
       {loading ? (
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[0, 1, 2, 3].map((k) => (
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {[0, 1, 2, 3, 4].map((k) => (
             <div
               key={k}
-              className="h-16 animate-pulse rounded-xl border border-white/10 bg-inset"
+              className="h-16 animate-pulse rounded-xl border border-white/10 bg-[#050505]"
             />
           ))}
         </div>
       ) : errorMsg ? (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blocked/35 bg-blocked/10 p-4 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-white/40 bg-black p-4 text-xs">
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blocked" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
             <div>
-              <div className="font-mono font-semibold text-blocked">
+              <div className="font-mono font-semibold text-white">
                 HTTP 503 / Fail-Closed Safety Triggered
               </div>
-              <p className="mt-0.5 text-ink-secondary">{errorMsg}</p>
+              <p className="mt-0.5 text-[#A3A3A3]">{errorMsg}</p>
             </div>
           </div>
           <button
@@ -157,7 +157,7 @@ export function TokenRiskInspector() {
               setSimulateOutage(false);
               void fetchRisk(query, false);
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/20 bg-surface px-3 font-mono text-xs text-ink hover:bg-elevated"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 font-mono text-xs font-semibold text-black hover:bg-[#E5E5E5]"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
@@ -165,8 +165,8 @@ export function TokenRiskInspector() {
         </div>
       ) : profile ? (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <div className="rounded-xl border border-white/10 bg-inset p-3">
-            <div className="text-[10px] font-mono uppercase text-ink-muted">
+          <div className="rounded-xl border border-white/10 bg-[#050505] p-3">
+            <div className="text-[10px] font-mono uppercase text-[#737373]">
               {profile.symbol} Price
             </div>
             <div className="mt-1">
@@ -175,49 +175,49 @@ export function TokenRiskInspector() {
                 type="token_price"
                 context="detailed"
                 copyable
-                className="text-sm font-semibold text-ink"
+                className="text-sm font-semibold text-white"
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-inset p-3">
-            <div className="text-[10px] font-mono uppercase text-ink-muted">Pool Liq</div>
+          <div className="rounded-xl border border-white/10 bg-[#050505] p-3">
+            <div className="text-[10px] font-mono uppercase text-[#737373]">Pool Liq</div>
             <div className="mt-1">
               <FormattedNumber
                 value={profile.poolLiquidityUsd}
                 type="fiat_value"
                 context="compact"
-                className="text-sm font-semibold text-ink"
+                className="text-sm font-semibold text-white"
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-inset p-3">
-            <div className="text-[10px] font-mono uppercase text-ink-muted">Top-10 Hold</div>
-            <div className="mt-1 font-mono tnum text-sm font-semibold text-ink">
+          <div className="rounded-xl border border-white/10 bg-[#050505] p-3">
+            <div className="text-[10px] font-mono uppercase text-[#737373]">Top-10 Hold</div>
+            <div className="mt-1 font-mono tnum text-sm font-semibold text-white">
               {(profile.top10HolderBps / 100).toFixed(1)}%
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-inset p-3">
-            <div className="text-[10px] font-mono uppercase text-ink-muted">Vol / Unc</div>
-            <div className="mt-1 font-mono tnum text-sm font-semibold text-ink">
+          <div className="rounded-xl border border-white/10 bg-[#050505] p-3">
+            <div className="text-[10px] font-mono uppercase text-[#737373]">Vol / Unc</div>
+            <div className="mt-1 font-mono tnum text-sm font-semibold text-white">
               {profile.realizedVolBps} / {profile.uncertaintyBps}
             </div>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 rounded-xl border border-white/10 bg-inset p-3">
-            <div className="text-[10px] font-mono uppercase text-ink-muted">Authorities</div>
-            <div className="mt-1 flex items-center gap-1.5 font-mono text-xs">
+          <div className="col-span-2 sm:col-span-1 rounded-xl border border-white/10 bg-[#050505] p-3">
+            <div className="text-[10px] font-mono uppercase text-[#737373]">Authorities</div>
+            <div className="mt-1 flex items-center gap-1.5 font-mono text-xs text-white">
               {profile.mintAuthorityActive || profile.freezeAuthorityActive ? (
                 <>
-                  <ShieldAlert className="h-3.5 w-3.5 text-blocked" aria-hidden="true" />
-                  <span className="text-blocked">MINT/FREEZE</span>
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>MINT/FREEZE</span>
                 </>
               ) : (
                 <>
-                  <ShieldCheck className="h-3.5 w-3.5 text-armed" aria-hidden="true" />
-                  <span className="text-armed">CLEAN</span>
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>CLEAN</span>
                 </>
               )}
             </div>

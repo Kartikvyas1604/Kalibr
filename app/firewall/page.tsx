@@ -61,14 +61,17 @@ export default function FirewallPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-armed">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#737373]">
+            <ShieldCheck className="h-3.5 w-3.5 text-white" aria-hidden="true" />
             <span>FR-06 · Live Execution Firewall & Co-Sign</span>
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Atomic Execution Audit & Biometric Firewall
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-white">
+            Atomic Execution{" "}
+            <span className="font-display italic font-normal text-[#D4D4D4]">
+              Firewall
+            </span>
           </h1>
-          <p className="mt-1 text-sm text-ink-secondary">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Every bot swap is inspected on-chain. Over-limit or flagged trades pause and
             escalate to your FaceID/TouchID Passkey.
           </p>
@@ -78,7 +81,7 @@ export default function FirewallPage() {
           <button
             type="button"
             onClick={() => setPendingCoSign(pendingCoSign)}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-passkey px-4 text-xs font-semibold text-ink animate-pulse"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-xs font-semibold text-black animate-pulse"
           >
             <Fingerprint className="h-4 w-4" aria-hidden="true" />
             <span>Open Pending Co-Sign</span>
@@ -87,17 +90,17 @@ export default function FirewallPage() {
       </div>
 
       {/* Judge Interactive Trade Trigger Panel */}
-      <section className="rounded-2xl border border-white/15 bg-surface p-5">
+      <section className="rounded-2xl border border-white/15 bg-[#0A0A0A] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-ink">
+            <h2 className="text-sm font-semibold text-white">
               Trigger Live Agent Trade (Safe vs Risky)
             </h2>
-            <p className="text-xs text-ink-secondary">
+            <p className="text-xs text-[#A3A3A3]">
               Runs deterministic KALIBR-1 math against your current Vault Policy & 3-Tier Posture.
             </p>
           </div>
-          <span className="font-mono text-[11px] text-ink-muted">
+          <span className="font-mono text-[11px] text-[#737373]">
             Interactive Judge Verification
           </span>
         </div>
@@ -109,26 +112,36 @@ export default function FirewallPage() {
               type="button"
               onClick={() => triggerAgentScenario(item.key)}
               className={cn(
-                "flex flex-col items-start rounded-xl border p-3.5 text-left transition-colors duration-100 active:translate-y-px",
+                "flex flex-col items-start rounded-xl border p-3.5 text-left transition-all duration-100 active:scale-[0.98]",
                 item.tone === "armed" &&
-                  "border-armed/30 bg-armed/10 hover:bg-armed/15",
+                  "border-white/25 bg-[#050505] hover:border-white/50 hover:bg-[#141414]",
                 item.tone === "passkey" &&
-                  "border-passkey/35 bg-passkey/10 hover:bg-passkey/20",
+                  "border-white bg-white text-black hover:bg-[#E5E5E5]",
                 item.tone === "blocked" &&
-                  "border-blocked/30 bg-blocked/10 hover:bg-blocked/15"
+                  "border-dashed border-white/35 bg-black hover:border-white/60 hover:bg-[#141414]"
               )}
             >
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 text-xs font-semibold",
+                  item.tone === "passkey" ? "text-black" : "text-white"
+                )}
+              >
                 {item.tone === "armed" ? (
-                  <Zap className="h-3.5 w-3.5 text-armed" aria-hidden="true" />
+                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : item.tone === "passkey" ? (
-                  <Fingerprint className="h-3.5 w-3.5 text-passkey" aria-hidden="true" />
+                  <Fingerprint className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
-                  <ShieldAlert className="h-3.5 w-3.5 text-blocked" aria-hidden="true" />
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
                 <span>{item.title}</span>
               </span>
-              <span className="mt-1 font-mono text-[11px] text-ink-secondary">
+              <span
+                className={cn(
+                  "mt-1 font-mono text-[11px]",
+                  item.tone === "passkey" ? "text-black/75" : "text-[#737373]"
+                )}
+              >
                 {item.subtitle}
               </span>
             </button>
@@ -136,9 +149,12 @@ export default function FirewallPage() {
         </div>
       </section>
 
+      {/* Token Risk Inspector */}
+      <TokenRiskInspector />
+
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-surface p-1">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/12 bg-[#0A0A0A] p-1">
           {(
             [
               { id: "ALL", label: "All Events" },
@@ -155,8 +171,8 @@ export default function FirewallPage() {
               className={cn(
                 "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-100",
                 filter === tab.id
-                  ? "bg-elevated text-ink"
-                  : "text-ink-secondary hover:text-ink"
+                  ? "bg-white text-black"
+                  : "text-[#A3A3A3] hover:text-white"
               )}
             >
               {tab.label}
@@ -164,16 +180,14 @@ export default function FirewallPage() {
           ))}
         </div>
 
-        <span className="font-mono text-xs text-ink-muted">
+        <span className="font-mono text-xs text-[#737373]">
           Showing {filteredEvents.length} of {events.length} executions
         </span>
       </div>
 
       {/* Live Execution Feed */}
-      <TokenRiskInspector />
-
       {filteredEvents.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-surface p-10 text-center text-sm text-ink-secondary">
+        <div className="rounded-2xl border border-white/12 bg-[#0A0A0A] p-10 text-center text-sm text-[#A3A3A3]">
           No executions match this lane filter yet. Trigger an agent trade above to inspect it.
         </div>
       ) : (
