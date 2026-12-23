@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import {
   DEFAULT_VAULT_POLICY,
   INITIAL_DELEGATES,
@@ -541,7 +542,11 @@ export function AegisProvider({ children }: { children: ReactNode }) {
     derivedMetrics,
   };
 
-  return <AegisContext.Provider value={value}>{children}</AegisContext.Provider>;
+  return (
+    <MotionConfig reducedMotion="user">
+      <AegisContext.Provider value={value}>{children}</AegisContext.Provider>
+    </MotionConfig>
+  );
 }
 
 export function useAegis() {
