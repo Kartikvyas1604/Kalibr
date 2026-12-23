@@ -7,16 +7,16 @@ interface KalibrLogoProps {
 }
 
 /**
- * Kalibr Brand Mark — Precision Caliper & Equilibrium Fulcrum Emblem.
- * Pure monochrome geometric vector designed for crisp rendering at 16px–128px.
+ * Kalibr Brand Mark — Sculptural Chamfered K-Caliper Monogram.
+ * Pure monochrome solid geometry with a 45° negative-space calibration slit.
  */
 export function KalibrLogo({
   className,
-  size = 32,
+  size = 28,
   showWordmark = false,
 }: KalibrLogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-3", className)}>
       <svg
         width={size}
         height={size}
@@ -24,49 +24,31 @@ export function KalibrLogo({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 transition-transform duration-150 group-hover:scale-[1.04]"
       >
-        <rect
-          x="0.75"
-          y="0.75"
-          width="30.5"
-          height="30.5"
-          rx="7.25"
-          fill="#000000"
-          stroke="rgba(255,255,255,0.28)"
-          strokeWidth="1.5"
-        />
-        {/* Outer precision caliper arc */}
+        {/* Left chamfered Vault monolith pillar */}
         <path
-          d="M8.5 7.5V24.5"
-          stroke="#FFFFFF"
-          strokeWidth="2.2"
-          strokeLinecap="square"
+          d="M5 3H8.5L10.5 5V27L8.5 29H5L3 27V5L5 3Z"
+          fill="#FFFFFF"
         />
-        {/* Calibrated upper & lower jaw arms */}
+        {/* Upper diagonal calibration blade */}
         <path
-          d="M22.5 8L12.5 16L22.5 24"
-          stroke="#FFFFFF"
-          strokeWidth="2.2"
-          strokeLinecap="square"
-          strokeLinejoin="miter"
+          d="M12.5 12.2L21.7 3H26.7L12.5 17.2V12.2Z"
+          fill="#FFFFFF"
         />
-        {/* Center equilibrium fulcrum dot */}
-        <circle cx="22.5" cy="16" r="2" fill="#FFFFFF" />
-        {/* Hairline calibration ticks */}
+        {/* Lower caliper jaw separated by exact 45° negative-space slit */}
         <path
-          d="M12.5 8.5H15.5M12.5 23.5H15.5"
-          stroke="rgba(255,255,255,0.45)"
-          strokeWidth="1.2"
+          d="M12.5 19.7L28.4 3.8L29 4.4V9.6L20.6 18L29 26.4V29H22L12.5 19.7Z"
+          fill="#FFFFFF"
         />
       </svg>
 
       {showWordmark ? (
         <span className="flex flex-col leading-none">
-          <span className="text-[15px] font-semibold tracking-[-0.03em] text-white">
+          <span className="text-[16px] font-semibold tracking-[-0.035em] text-white">
             Kalibr
           </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#737373]">
+          <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.22em] text-[#737373]">
             KALIBR-1
           </span>
         </span>

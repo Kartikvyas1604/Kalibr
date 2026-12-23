@@ -90,7 +90,7 @@ export function TerminalHeader() {
             aria-label="Kalibr Home"
             className="group shrink-0 rounded-lg py-1 pr-1 transition-opacity duration-100 hover:opacity-90"
           >
-            <KalibrLogo size={32} showWordmark />
+            <KalibrLogo size={26} showWordmark />
           </Link>
 
           <span
