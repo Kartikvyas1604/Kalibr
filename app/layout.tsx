@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { AegisProvider } from "@/components/providers/aegis-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${jetbrainsMono.variable} h-full dark antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink selection:bg-passkey/30 selection:text-ink">
-        {children}
+        <AegisProvider>{children}</AegisProvider>
       </body>
     </html>
   );
