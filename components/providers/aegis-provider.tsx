@@ -186,7 +186,7 @@ export function AegisProvider({ children }: { children: ReactNode }) {
           Phantom: "7xKXd9mPqR2vL8nW4cY6tH3jF5bG1sA9eU2kV8pZ4mN",
           Solflare: "9pSLf4vK8mR2wN7cQ3tL6bH1jF5yZ8sA4eU2nV9xP7kM",
           Backpack: "5bBPk7mN3pL9vR2wZ6tY4hC8jD1fG5sA3eU7nV2xQ9mL",
-          "Devnet Key": "Dev9AegisOwnerKey4mN7pL2vR8wZ3tY6hC1jD5fG9sA",
+          "Devnet Key": "Dev9KalibrOwnerKey4mN7pL2vR8wZ3tY6hC1jD5fG9s",
         };
         setVault((prev) => ({
           ...prev,
@@ -225,7 +225,7 @@ export function AegisProvider({ children }: { children: ReactNode }) {
     setVault((prev) => ({
       ...prev,
       vaultInitialized: true,
-      vaultPda: "Aeg1sVaultPda9kM4pL7vX2nZ8tY5hC1jD6fG3sA9eU",
+      vaultPda: "Ka1ibrVaultPda9kM4pL7vX2nZ8tY5hC1jD6fG3sA9e",
       vaultMode: "ARMED",
     }));
   }, []);

@@ -206,13 +206,13 @@ export async function registerPasskeyP256(
     publicKey: {
       challenge,
       rp: {
-        name: "Aegis Terminal (KALIBR-1)",
+        name: "Kalibr (KALIBR-1)",
         id: rpId,
       },
       user: {
         id: userIdCopy,
         name: ownerAddress,
-        displayName: `Aegis Vault (${ownerAddress.slice(0, 6)})`,
+        displayName: `Kalibr Vault (${ownerAddress.slice(0, 6)})`,
       },
       pubKeyCredParams: [{ type: "public-key", alg: -7 }],
       authenticatorSelection: {

@@ -260,7 +260,7 @@ export const INITIAL_FIREWALL_EVENTS: FirewallExecutionEvent[] = [
     drawdownBpsAtExecution: 42,
     protocolFeeUsd: 1.85,
     skimDeltaBaseUnits: 0,
-    txSignature: "4xAegisDevnetFastLane9pQ7kM2wR8vN3bC6tY5hJ1fG",
+    txSignature: "4xKalibrDevnetFastLane9pQ7kM2wR8vN3bC6tY5hJ1f",
     errorCode: null,
     reason: "0ms Fast Lane authorized via Pyth SOL/USD feed (age 3s, conf 0.14%).",
     nonceUsed: 14,
