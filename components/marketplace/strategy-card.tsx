@@ -84,7 +84,11 @@ export function StrategyCard({
           <span>On-Chain Verified Equity Curve</span>
           <span>{strategy.verifiedExecutions.toLocaleString()} swaps</span>
         </div>
-        <svg viewBox="0 0 220 56" className="mt-1.5 h-14 w-full overflow-visible">
+        <svg
+          viewBox="0 0 220 56"
+          preserveAspectRatio="none"
+          className="mt-1.5 h-14 w-full overflow-visible"
+        >
           <motion.polyline
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
@@ -92,6 +96,7 @@ export function StrategyCard({
             fill="none"
             stroke="#FFFFFF"
             strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
             strokeLinecap="round"
             strokeLinejoin="round"
             points={pts}

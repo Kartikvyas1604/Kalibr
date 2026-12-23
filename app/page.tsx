@@ -57,9 +57,10 @@ export default function HomePage() {
       <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="min-w-0 lg:col-span-5 lg:pt-2">
           <StaggerItem index={0}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0A0A0A] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4D4D4]">
-              <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
-              KALIBR v3.0 · SOLANA PDA + WEBAUTHN P-256
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/20 bg-[#0A0A0A] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D4D4D4]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" aria-hidden="true" />
+              <span>KALIBR v3.0 · SOLANA PDA +</span>
+              <span className="whitespace-nowrap">WEBAUTHN P-256</span>
             </div>
           </StaggerItem>
 
