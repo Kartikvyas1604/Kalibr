@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Fingerprint, Lock, ShieldAlert, Zap } from "lucide-react";
 import type { ExecutionLane } from "@/lib/kalibr-math";
 import { cn } from "@/lib/utils";
@@ -63,42 +66,44 @@ export function AtomicPipelineViz({
   ] as const;
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#737373]">
         <span>Single-Tx Atomic Flash-Guard Layout</span>
         <span>0 Base-Unit Skim</span>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {steps.map((step) => {
+        {steps.map((step, idx) => {
           const Icon = step.icon;
           return (
-            <div
+            <motion.div
               key={step.id}
+              initial={{ opacity: 0.85, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, delay: idx * 0.03 }}
               className={cn(
                 "rounded-xl border px-3 py-2.5 transition-colors duration-150",
-                step.state === "armed" && "border-armed/25 bg-armed/5",
-                step.state === "passkey" && "border-passkey/35 bg-passkey/10",
-                step.state === "blocked" && "border-blocked/35 bg-blocked/10",
-                step.state === "idle" && "border-white/10 bg-canvas/50 opacity-55"
+                step.state === "armed" && "border-white/25 bg-white/[0.04]",
+                step.state === "passkey" && "border-white/60 bg-white/[0.08]",
+                step.state === "blocked" && "border-dashed border-white/35 bg-black",
+                step.state === "idle" && "border-white/10 bg-[#050505] opacity-45"
               )}
             >
               <div className="flex items-center gap-2">
                 <Icon
                   className={cn(
                     "h-3.5 w-3.5 shrink-0",
-                    step.state === "armed" && "text-armed",
-                    step.state === "passkey" && "text-passkey",
-                    step.state === "blocked" && "text-blocked",
-                    step.state === "idle" && "text-ink-muted"
+                    step.state === "idle" ? "text-[#737373]" : "text-white"
                   )}
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs font-medium text-ink">{step.title}</span>
+                <span className="font-mono text-xs font-medium text-white">
+                  {step.title}
+                </span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-secondary">
+              <p className="mt-1 text-[11px] leading-relaxed text-[#A3A3A3]">
                 {step.detail}
               </p>
-            </div>
+            </motion.div>
           );
         })}
       </div>
