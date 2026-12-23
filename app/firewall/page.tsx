@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Fingerprint, ShieldAlert, ShieldCheck, Zap } from "lucide-react";
 import { PasskeyCoSignModal } from "@/components/firewall/passkey-cosign-modal";
+import { TokenRiskInspector } from "@/components/firewall/token-risk-inspector";
 import { TxProofCard } from "@/components/firewall/tx-proof-card";
 import { useAegis, type JudgeScenarioKey } from "@/components/providers/aegis-provider";
 import { StaggerItem } from "@/components/ui/motion-primitives";
@@ -169,6 +170,8 @@ export default function FirewallPage() {
       </div>
 
       {/* Live Execution Feed */}
+      <TokenRiskInspector />
+
       {filteredEvents.length === 0 ? (
         <div className="rounded-2xl border border-white/10 bg-surface p-10 text-center text-sm text-ink-secondary">
           No executions match this lane filter yet. Trigger an agent trade above to inspect it.
