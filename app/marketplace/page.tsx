@@ -44,28 +44,31 @@ export default function MarketplacePage() {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-armed">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#737373]">
+            <ShieldCheck className="h-3.5 w-3.5 text-white" aria-hidden="true" />
             <span>FR-05 · On-Chain Indexed Strategy Hub</span>
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Verified AI & Quant Strategies
+          <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-white">
+            Verified{" "}
+            <span className="font-display italic font-normal text-[#D4D4D4]">
+              Quant Strategies
+            </span>
           </h1>
-          <p className="mt-1 text-sm text-ink-secondary">
-            Zero self-reported PnL. Subscribe your Smart Vault in 1 click under strict{" "}
-            <span className="font-mono text-ink">KALIBR-1</span> caps and HWM fee splits.
+          <p className="mt-1 text-sm text-[#A3A3A3]">
+            Zero self-reported PnL. Subscribe your Kalibr Vault in 1 click under strict{" "}
+            <span className="font-mono text-white">KALIBR-1</span> caps and HWM fee splits.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <label htmlFor="sort-strategies" className="text-xs text-ink-muted">
+          <label htmlFor="sort-strategies" className="text-xs text-[#737373]">
             Sort
           </label>
           <select
             id="sort-strategies"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="h-9 rounded-xl border border-white/15 bg-surface px-3 text-xs font-medium text-ink"
+            className="h-9 rounded-xl border border-white/15 bg-[#0A0A0A] px-3 text-xs font-medium text-white"
           >
             <option value="pnl">30d Realized PnL</option>
             <option value="sharpe">Sharpe Ratio</option>
@@ -76,7 +79,7 @@ export default function MarketplacePage() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-surface p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[#0A0A0A] p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             ["All", "Momentum", "Delta-Neutral", "Mean Reversion", "Liquidity Sniper"] as const
@@ -88,8 +91,8 @@ export default function MarketplacePage() {
               className={cn(
                 "h-8 rounded-lg px-3 text-xs font-medium transition-colors duration-100",
                 category === cat
-                  ? "bg-elevated text-ink"
-                  : "text-ink-secondary hover:bg-white/5 hover:text-ink"
+                  ? "bg-white text-black"
+                  : "text-[#A3A3A3] hover:bg-white/10 hover:text-white"
               )}
             >
               {cat}
@@ -103,8 +106,8 @@ export default function MarketplacePage() {
           className={cn(
             "h-8 rounded-lg border px-3 font-mono text-xs transition-colors duration-100",
             fastLaneOnly
-              ? "border-armed/40 bg-armed/15 text-armed"
-              : "border-white/10 bg-inset text-ink-secondary hover:text-ink"
+              ? "border-white bg-white text-black font-semibold"
+              : "border-white/15 bg-black text-[#A3A3A3] hover:text-white"
           )}
         >
           Fast Lane Only
@@ -113,17 +116,15 @@ export default function MarketplacePage() {
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-surface p-12 text-center">
-          <p className="text-sm text-ink-secondary">
-            No strategies match these filters.
-          </p>
+        <div className="rounded-2xl border border-white/12 bg-[#0A0A0A] p-12 text-center">
+          <p className="text-sm text-[#A3A3A3]">No strategies match these filters.</p>
           <button
             type="button"
             onClick={() => {
               setCategory("All");
               setFastLaneOnly(false);
             }}
-            className="mt-3 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-ink hover:bg-white/5"
+            className="mt-3 rounded-lg border border-white/20 px-3 py-1.5 text-xs text-white hover:bg-white hover:text-black"
           >
             Reset Filters
           </button>
